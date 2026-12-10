@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <meta name="description" content="Sidex é um launcher de teclado para macOS e Windows. Encontre arquivos e apps, faça cálculos e converta moedas no mesmo campo.">
+  <meta property="og:title" content="Sidex — busca, cálculo e câmbio pelo teclado">
+  <meta property="og:description" content="Um launcher de teclado para macOS e Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pedrovasalmeida.github.io/sidex/">
+  <link rel="canonical" href="https://pedrovasalmeida.github.io/sidex/">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" defer></script>
+  <title>Sidex — busca, cálculo e câmbio pelo teclado</title>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sidex, início">
+        <img src="./assets/mark.svg" width="33" height="33" alt="">
+        <span>Sidex</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#download" class="nav-download">Baixar Sidex</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="platforms">Launcher para macOS e Windows</p>
+        <h1 id="hero-title">Busca, cálculo e câmbio <span>pelo teclado.</span></h1>
+        <p class="hero-description">Abra o Sidex sobre a janela atual. Digite para encontrar arquivos e aplicativos, fazer uma conta ou converter moedas.</p>
+        <a class="primary-button" href="#download">Escolher instalador</a>
+        <div class="shortcut-list" aria-label="Atalhos para abrir o Sidex">
+          <span><kbd aria-label="Option">⌥</kbd><kbd>Espaço</kbd> <span>macOS</span></span>
+          <span><kbd>Alt</kbd><kbd>Espaço</kbd> <span>Windows</span></span>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="Prévia do Sidex">
+        <div class="demo-stage">
+          <div class="preview" id="demo-preview" role="tabpanel" aria-labelledby="tab-calculo">
+            <div class="preview-query">
+              <img src="./assets/mark.svg" width="32" height="32" alt="">
+              <span id="demo-query">128 × 3,5</span>
+              <span class="preview-clear" aria-hidden="true">×</span>
+            </div>
+            <div class="preview-answer" id="demo-answer">
+              <div>
+                <span class="preview-label">Resultado</span>
+                <strong id="demo-value">448</strong>
+                <span id="demo-context" class="preview-context" hidden></span>
+              </div>
+              <span class="preview-equals" aria-hidden="true">=</span>
+            </div>
+            <ul id="demo-results" class="preview-results" aria-label="Exemplos de resultados" hidden>
+              <li>
+                <div><strong>Projetos</strong><span>Documentos</span></div>
+                <small>Pasta</small>
+              </li>
+              <li>
+                <div><strong>Projetos arquivados</strong><span>Documentos / Arquivo</span></div>
+                <small>Pasta</small>
+              </li>
+            </ul>
+            <div class="preview-footer">
+              <span class="preview-key"><kbd>Esc</kbd> Fechar</span>
+              <button class="preview-key preview-action" id="demo-copy" type="button" hidden><kbd aria-hidden="true">↵</kbd> <span id="demo-copy-label">Copiar</span></button>
+              <span class="preview-key preview-open" id="demo-open" hidden><kbd aria-hidden="true">↵</kbd> Abrir</span>
+              <span class="sr-only" id="demo-status" role="status"></span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="Escolher prévia" hidden>
+          <button type="button" id="tab-calculo" role="tab" aria-controls="demo-preview" aria-selected="true" data-demo="calculo">Cálculo</button>
+          <button type="button" id="tab-cambio" role="tab" aria-controls="demo-preview" aria-selected="false" data-demo="cambio" tabindex="-1">Câmbio</button>
+          <button type="button" id="tab-busca" role="tab" aria-controls="demo-preview" aria-selected="false" data-demo="busca" tabindex="-1">Busca</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="recursos" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="features-title">Um campo para três tarefas</h2>
+          <p>O Sidex abre compacto e mostra os resultados conforme você digita.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon feature-search" aria-hidden="true"></span>
+            <h3>Arquivos, pastas e apps</h3>
+            <p>Busque nos índices do sistema. Use as setas para selecionar e pressione <kbd>Enter</kbd> para abrir.</p>
+            <code>pasta: projetos</code>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">=</span>
+            <h3>Cálculo em tempo real</h3>
+            <p>Use porcentagens, potências e funções científicas. O último resultado válido fica visível enquanto você edita.</p>
+            <code>15% de 240</code>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">$</span>
+            <h3>Conversão de moedas</h3>
+            <p>Converta para reais ou escolha outra moeda. O Sidex exibe a data da cotação e reaproveita as taxas em cache.</p>
+            <code>150 usd em eur</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="downloads wrap" id="download" aria-labelledby="download-title">
+      <div class="download-card">
+        <div class="download-copy">
+          <h2 id="download-title">Baixe o Sidex</h2>
+          <p>Versão 0.2.0 para macOS e Windows.</p>
+          <a class="release-link" href="https://github.com/pedrovasalmeida/sidex/releases/tag/v0.2.0">Notas da versão no GitHub</a>
+        </div>
+        <div class="download-options">
+          <a class="download-option" href="https://github.com/pedrovasalmeida/sidex/releases/download/v0.2.0/Sidex-0.2.0-macOS-universal.dmg">
+            <span><strong>Baixar para macOS</strong><small>Apple Silicon e Intel</small></span>
+            <span class="file-format">DMG</span>
+          </a>
+          <a class="download-option" href="https://github.com/pedrovasalmeida/sidex/releases/download/v0.2.0/Sidex-0.2.0-Windows-x64-setup.exe">
+            <span><strong>Baixar para Windows</strong><small>Windows x64</small></span>
+            <span class="file-format">EXE</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="./" aria-label="Sidex, início">
+        <img src="./assets/mark.svg" width="27" height="27" alt="">
+        <span>Sidex</span>
+      </a>
+      <a href="https://github.com/pedrovasalmeida/sidex/releases">Releases no GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
