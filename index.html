@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ec">
-  <meta name="description" content="Sidex é um launcher de teclado para macOS e Windows. Abra aplicativos, encontre arquivos, calcule e converta moedas no mesmo campo.">
+  <meta name="theme-color" content="#141311">
+  <meta name="description" content="Sidex é um launcher de teclado para macOS e Windows. Abra com um atalho, de qualquer janela.">
   <meta property="og:title" content="Sidex — abra pelo teclado">
   <meta property="og:description" content="Um launcher para o dia a dia no macOS e no Windows.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pedrovasalmeida.github.io/sidex/">
   <link rel="canonical" href="https://pedrovasalmeida.github.io/sidex/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./demo.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
   <title>Sidex — abra pelo teclado</title>
 </head>
 <body>
@@ -26,85 +25,17 @@
         <h1 id="hero-title">Abra pelo<br class="hero-break"> teclado.</h1>
       </div>
       <div class="intro-details">
-        <p>Um launcher para macOS e Windows. Abra apps, encontre arquivos, faça contas e converta moedas sem sair da janela atual.</p>
+        <p>Um launcher para macOS e Windows. Chame o Sidex de qualquer janela com um atalho.</p>
         <a class="download-button" href="#download">Baixar Sidex <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="showcase" aria-label="Prévia interativa do Sidex">
-      <div class="showcase-controls">
-        <p>Prévia do launcher</p>
-        <div class="demo-tabs" role="tablist" aria-label="Exemplos do Sidex" hidden>
-          <button id="tab-busca" type="button" role="tab" aria-controls="demo-busca" aria-selected="true">Busca</button>
-          <button id="tab-calculo" type="button" role="tab" aria-controls="demo-calculo" aria-selected="false" tabindex="-1">Cálculo</button>
-          <button id="tab-cambio" type="button" role="tab" aria-controls="demo-cambio" aria-selected="false" tabindex="-1">Câmbio</button>
-        </div>
+    <figure class="stage" aria-label="Prévia do Sidex">
+      <div class="launcher">
+        <img src="./assets/mark.svg" width="30" height="30" alt="">
+        <span>Sidex - pesquise qualquer coisa...</span>
       </div>
-      <div class="stage">
-        <div class="launcher">
-          <section id="demo-busca" class="example" role="tabpanel" aria-labelledby="tab-busca" tabindex="0">
-            <div class="query">
-              <img src="./assets/mark.svg" width="30" height="30" alt="">
-              <span>pasta: projetos</span>
-              <span class="clear" aria-hidden="true">×</span>
-            </div>
-            <div class="example-body">
-              <ul class="search-results" aria-label="Exemplos de pastas">
-                <li>
-                  <span><strong>Projetos</strong><small>Documentos</small></span>
-                  <span class="kind">Pasta</span>
-                </li>
-                <li>
-                  <span><strong>Projetos arquivados</strong><small>Documentos / Arquivo</small></span>
-                  <span class="kind">Pasta</span>
-                </li>
-              </ul>
-              <div class="launcher-actions">
-                <span><kbd>Esc</kbd> Fechar</span>
-                <span class="action-primary"><kbd aria-label="Enter">↵</kbd> Abrir</span>
-              </div>
-            </div>
-          </section>
-
-          <section id="demo-calculo" class="example" role="tabpanel" aria-labelledby="tab-calculo" tabindex="0" hidden>
-            <div class="query">
-              <img src="./assets/mark.svg" width="30" height="30" alt="">
-              <span>15% de 240</span>
-              <span class="clear" aria-hidden="true">×</span>
-            </div>
-            <div class="example-body">
-              <div class="answer">
-                <span><small>Resultado</small><output>36</output></span>
-                <span class="equals" aria-hidden="true">=</span>
-              </div>
-              <div class="launcher-actions">
-                <span><kbd>Esc</kbd> Fechar</span>
-                <button class="copy action-primary" type="button" hidden><kbd aria-hidden="true">↵</kbd> Copiar</button>
-              </div>
-            </div>
-          </section>
-
-          <section id="demo-cambio" class="example" role="tabpanel" aria-labelledby="tab-cambio" tabindex="0" hidden>
-            <div class="query">
-              <img src="./assets/mark.svg" width="30" height="30" alt="">
-              <span>150 usd</span>
-              <span class="clear" aria-hidden="true">×</span>
-            </div>
-            <div class="example-body">
-              <div class="answer">
-                <span><small>Resultado</small><output>R$ 855,71</output><span class="rate-note">Cotação ilustrativa</span></span>
-                <span class="equals" aria-hidden="true">=</span>
-              </div>
-              <div class="launcher-actions">
-                <span><kbd>Esc</kbd> Fechar</span>
-                <button class="copy action-primary" type="button" hidden><kbd aria-hidden="true">↵</kbd> Copiar</button>
-              </div>
-            </div>
-          </section>
-          <div class="copy-note" role="status"></div>
-        </div>
-      </div>
-    </section>
+    </figure>
 
     <section id="download" class="downloads" aria-labelledby="download-title">
       <div class="download-intro">
