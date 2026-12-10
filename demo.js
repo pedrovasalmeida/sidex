@@ -1,81 +1,78 @@
 const tabList = document.querySelector('.demo-tabs');
 const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-const preview = document.querySelector('#demo-preview');
-const query = document.querySelector('#demo-query');
-const answer = document.querySelector('#demo-answer');
-const value = document.querySelector('#demo-value');
-const context = document.querySelector('#demo-context');
-const results = document.querySelector('#demo-results');
-const copy = document.querySelector('#demo-copy');
-const copyLabel = document.querySelector('#demo-copy-label');
-const open = document.querySelector('#demo-open');
-const status = document.querySelector('#demo-status');
+const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+const launcher = document.querySelector('.launcher');
+const note = document.querySelector('.copy-note');
+const copyButtons = launcher.querySelectorAll('.copy');
 
-const demos = {
-  calculo: { query: '128 × 3,5', value: '448' },
-  cambio: { query: '150 usd', value: 'R$ 855,71', context: 'Cotação ilustrativa' },
-  busca: { query: 'pasta: projetos' },
-};
+let activeIndex = 0;
+let copyRequest = 0;
+let noteTimer;
 
-let activeTab = tabs[0];
-let copyTimer;
-
-function resetCopy() {
-  clearTimeout(copyTimer);
-  copyLabel.textContent = 'Copiar';
-  status.textContent = '';
+function hideNote() {
+  clearTimeout(noteTimer);
+  note.removeAttribute('data-visible');
 }
 
-function select(tab) {
-  activeTab = tab;
-  const demo = demos[tab.dataset.demo];
-  for (const item of tabs) {
-    item.setAttribute('aria-selected', String(item === tab));
-    item.tabIndex = item === tab ? 0 : -1;
-  }
-  preview.setAttribute('aria-labelledby', tab.id);
-  query.textContent = demo.query;
-  answer.hidden = !demo.value;
-  results.hidden = Boolean(demo.value);
-  copy.hidden = !demo.value;
-  open.hidden = Boolean(demo.value);
-  value.textContent = demo.value ?? '';
-  context.textContent = demo.context ?? '';
-  context.hidden = !demo.context;
-  resetCopy();
+function selectTab(index) {
+  if (activeIndex === index) return;
+  copyRequest += 1;
+  hideNote();
+  note.textContent = '';
+  activeIndex = index;
+  tabs.forEach((tab, position) => {
+    const selected = position === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[position].hidden = !selected;
+  });
 }
 
-tabList.addEventListener('click', (event) => {
-  const tab = event.target.closest('[role="tab"]');
-  if (tab) select(tab);
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(index));
 });
 
 tabList.addEventListener('keydown', (event) => {
-  const index = tabs.indexOf(activeTab);
-  const count = tabs.length;
-  const positions = { ArrowLeft: (index + count - 1) % count, ArrowRight: (index + 1) % count, Home: 0, End: count - 1 };
+  const positions = {
+    ArrowLeft: (activeIndex + tabs.length - 1) % tabs.length,
+    ArrowRight: (activeIndex + 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  };
   if (!Object.hasOwn(positions, event.key)) return;
   event.preventDefault();
-  const next = tabs[positions[event.key]];
-  select(next);
-  next.focus();
+  const next = positions[event.key];
+  selectTab(next);
+  tabs[next].focus();
 });
 
-copy.addEventListener('click', async () => {
-  const selected = activeTab;
-  try {
-    await navigator.clipboard.writeText(value.textContent);
-    if (activeTab !== selected) return;
-    copyLabel.textContent = 'Copiado v';
-    status.textContent = 'Resultado copiado.';
-  } catch {
-    if (activeTab !== selected) return;
-    copyLabel.textContent = 'Falha ao copiar';
-    status.textContent = 'Não foi possível acessar a área de transferência.';
-  }
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(resetCopy, 1000);
-});
+for (const button of copyButtons) {
+  if (!navigator.clipboard?.writeText) break;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const request = ++copyRequest;
+    const value = panels[activeIndex].querySelector('output').textContent;
+    let message = 'Copiado v';
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      message = 'Não foi possível copiar.';
+    }
+    if (request !== copyRequest) return;
+    clearTimeout(noteTimer);
+    note.textContent = message;
+    note.setAttribute('data-visible', '');
+    noteTimer = setTimeout(hideNote, 1350);
+  });
+}
 
-select(activeTab);
 tabList.hidden = false;
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    launcher.classList.add('launch-ready');
+    observer.disconnect();
+  }, { threshold: 0.4 });
+  observer.observe(launcher);
+}
