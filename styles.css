@@ -220,6 +220,16 @@ h1 {
   font: 540 11px/14px system-ui, sans-serif;
 }
 
+.site-footer {
+  padding-block: 19px 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-footer a { text-underline-offset: 4px; }
+.site-footer a:hover { color: var(--gold); }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .launcher { animation: launch-in 510ms var(--ease-out) both; }
